@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la Persona que Amo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #fd79a8 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .time-container {
+            margin-bottom: 30px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInDown 2s ease forwards;
+        }
+        
+        .time-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #636e72;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        
+        .time-display {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #2d3436;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            max-width: 600px;
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255,255,255,0.3);
+            padding: 10px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .time-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3436;
+        }
+        
+        .time-label {
+            font-size: 0.9rem;
+            color: #636e72;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 5px;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #2d3436;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            opacity: 0;
+            animation: fadeInUp 2s 0.5s ease forwards;
+        }
+        
+        .heart-container {
+            position: relative;
+            margin: 40px 0;
+            opacity: 0;
+            animation: fadeInUp 2s 1s ease forwards;
+        }
+        
+        .pulsing-heart {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .pulsing-heart:hover {
+            transform: scale(1.1);
+        }
+        
+        .pulsing-heart:before,
+        .pulsing-heart:after {
+            content: '';
+            width: 80px;
+            height: 130px;
+            position: absolute;
+            left: 80px;
+            top: 0;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52, #e74c3c);
+            border-radius: 40px 40px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+        }
+        
+        .pulsing-heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        .heart-glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            left: -10px;
+            top: -10px;
+            background: radial-gradient(circle, rgba(255,107,107,0.4) 0%, rgba(238,90,82,0.2) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: glow 2s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .image-container {
+            margin: 40px 0;
+            opacity: 0;
+            animation: fadeInUp 2s 1.5s ease forwards;
+            text-align: center;
+        }
+        
+        .romantic-image {
+            width: 320px;
+            height: 240px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 3px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .romantic-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .romantic-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 4s ease-in-out infinite;
+        }
+        
+        .photo-placeholder {
+            text-align: center;
+            color: #636e72;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .photo-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.7;
+        }
+        
+        .photo-placeholder .text {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+        
+        .photo-placeholder .subtext {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        /* Estilo para cuando se coloque una imagen real */
+        .romantic-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+        
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #2d3436;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-top: 40px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        
+        .typed-text {
+            border-right: 3px solid #2d3436;
+            padding-right: 2px;
+            animation: blink 1s infinite;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            transform: rotate(-45deg);
+            opacity: 0;
+        }
+        
+        .floating-heart:before,
+        .floating-heart:after {
+            content: '';
+            width: 20px;
+            height: 30px;
+            position: absolute;
+            left: 7.5px;
+            transform-origin: 0 100%;
+            background: #ff7675;
+            border-radius: 7.5px 7.5px 0 0;
+            transform: rotate(-45deg);
+        }
+        
+        .floating-heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1);
+            }
+            15% { 
+                transform: scale(1.15);
+            }
+            30% { 
+                transform: scale(1);
+            }
+            45% { 
+                transform: scale(1.1);
+            }
+            60% { 
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-right-color: #2d3436; }
+            51%, 100% { border-right-color: transparent; }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: rotate(-45deg) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(-45deg) translateY(-100vh);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 2rem; }
+            .message { font-size: 1.5rem; }
+            .pulsing-heart { width: 120px; height: 120px; }
+            .pulsing-heart:before,
+            .pulsing-heart:after { width: 60px; height: 100px; left: 60px; }
+            .pulsing-heart:after { left: 0; }
+            .heart-glow { width: 140px; height: 140px; }
+            .romantic-image { width: 280px; height: 200px; }
+            .time-display { 
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .time-display .time-unit:nth-child(4),
+            .time-display .time-unit:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <div class="time-container">
+            <div class="time-text">Juntos desde el sábado 15 de febrero de 2025 aproximadamente a las 5:30 p.m....</div>
+            <div class="time-display" id="timeDisplay">
+                <div class="time-unit">
+                    <div class="time-number" id="years">0</div>
+                    <div class="time-label">Años</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="months">0</div>
+                    <div class="time-label">Meses</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="days">0</div>
+                    <div class="time-label">Días</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="hours">0</div>
+                    <div class="time-label">Horas</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-number" id="seconds">0</div>
+                    <div class="time-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+        
+        <h1 class="title">Para mi Princesa Hermosa ❤️</h1>
+        
+        <div class="heart-container">
+            <div class="heart-glow"></div>
+            <div class="pulsing-heart"></div>
+        </div>
+        
+        <div class="image-container">
+            <div class="romantic-image">
+                <div class="photo-placeholder">
+                    <span class="icon">📸</span>
+                    <div class="text">Nuestra foto juntos</div>
+                    <img src="felices_GO.jpg" alt="Nuestra foto juntos">
+                </div>
+                <!-- Para agregar tu foto, reemplaza el div de arriba con: -->
+                <!-- <img src="tu-foto.jpg" alt="Nuestra foto juntos"> -->
+            </div>
+        </div>
+        
+        <div class="message">
+            <span id="typedText" class="typed-text"></span>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createFloatingHeart() {
+            const container = document.querySelector('.floating-hearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animation = `floatUp ${8 + Math.random() * 4}s linear forwards`;
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 12000);
+        }
+        
+        // Efecto de escritura
+        function typeText() {
+            const text = "Te amo bastante mi niña. Si pudiera elegir un lugar seguro, sería a tu lado. Eres mi hogar, mi paz y mi felicidad. Cada momento contigo es un regalo que atesoro en mi corazón. 💕";
+            const typedTextElement = document.getElementById('typedText');
+            let index = 0;
+            
+            function type() {
+                if (index < text.length) {
+                    typedTextElement.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 80 + Math.random() * 40);
+                } else {
+                    setTimeout(() => {
+                        typedTextElement.style.borderRight = 'none';
+                    }, 1000);
+                }
+            }
+            
+            setTimeout(type, 4000);
+        }
+        
+        // Contador de tiempo detallado
+        function updateTimeCounter() {
+            // Fecha de inicio: 15 de febrero de 2025 a las 5:30 AM
+            const startDate = new Date('2025-02-15T05:30:00');
+            const now = new Date();
+            
+            // Calcular diferencia total en milisegundos
+            const diffMs = now - startDate;
+            
+            if (diffMs < 0) {
+                // Si la fecha aún no ha llegado, mostrar countdown
+                const absDiff = Math.abs(diffMs);
+                const days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((absDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((absDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((absDiff % (1000 * 60)) / 1000);
+                
+                document.getElementById('years').textContent = '0';
+                document.getElementById('months').textContent = '0';
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('seconds').textContent = seconds;
+                document.querySelector('.time-text').textContent = `Faltan para el 15 de febrero de 2025...`;
+                return;
+            }
+            
+            // Calcular años completos
+            const years = now.getFullYear() - startDate.getFullYear();
+            
+            // Calcular meses
+            let months = now.getMonth() - startDate.getMonth();
+            if (now.getDate() < startDate.getDate()) {
+                months--;
+            }
+            if (months < 0) {
+                months += 12;
+            }
+            
+            // Crear una fecha temporal para calcular días exactos
+            const tempDate = new Date(startDate);
+            tempDate.setFullYear(now.getFullYear());
+            tempDate.setMonth(now.getMonth());
+            
+            let days;
+            if (now.getDate() >= startDate.getDate()) {
+                days = now.getDate() - startDate.getDate();
+            } else {
+                tempDate.setMonth(tempDate.getMonth() - 1);
+                const daysInPrevMonth = new Date(tempDate.getFullYear(), tempDate.getMonth() + 1, 0).getDate();
+                days = daysInPrevMonth - startDate.getDate() + now.getDate();
+            }
+            
+            // Calcular horas y segundos del día actual
+            const hours = now.getHours() - startDate.getHours();
+            const minutes = now.getMinutes() - startDate.getMinutes();
+            const seconds = now.getSeconds() - startDate.getSeconds();
+            
+            // Ajustar si hay valores negativos
+            let finalHours = hours;
+            let finalSeconds = seconds;
+            
+            if (finalSeconds < 0) {
+                finalSeconds += 60;
+            }
+            
+            if (minutes < 0 || (minutes === 0 && finalSeconds < 0)) {
+                finalHours--;
+            }
+            
+            if (finalHours < 0) {
+                finalHours += 24;
+            }
+            
+            // Actualizar la interfaz
+            document.getElementById('years').textContent = Math.max(0, years);
+            document.getElementById('months').textContent = Math.max(0, months);
+            document.getElementById('days').textContent = Math.max(0, days);
+            document.getElementById('hours').textContent = Math.max(0, finalHours);
+            document.getElementById('seconds').textContent = Math.max(0, finalSeconds);
+        }
+        
+        // Inicializar todo
+        document.addEventListener('DOMContentLoaded', function() {
+            typeText();
+            updateTimeCounter();
+            
+            // Actualizar contador cada segundo
+            setInterval(updateTimeCounter, 1000);
+            
+            // Crear corazones flotantes periódicamente
+            setInterval(createFloatingHeart, 2000);
+            
+            // Crear algunos corazones iniciales
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createFloatingHeart, i * 400);
+            }
+        });
+    </script>
+</body>
+</html>
